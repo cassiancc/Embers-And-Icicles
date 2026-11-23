@@ -30,8 +30,11 @@ import cc.cassian.effects.registry.ModEntityTypes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.levelgen.Heightmap;
 //?}
 //? if <26
@@ -97,6 +100,13 @@ public class FabricEntrypoint implements ModInitializer {
 		//? if <26.4 {
 		registerFrozenCaves();
 		//?}
+		if (EmbersAndIcicles.CONFIG.edibleIcicles) {
+			DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+				modifyContext.modify(ModItems.ICICLE, (builder) -> {
+					builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.FREEZING, 2400))).build());
+				});
+			});
+		}
 	}
 
 	//? if <26.4 {

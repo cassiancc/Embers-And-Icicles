@@ -2,14 +2,21 @@
 /*package cc.cassian.effects.neoforge;
 
 import cc.cassian.effects.EmbersAndIcicles;
+import cc.cassian.effects.registry.ModEffects;
 import cc.cassian.effects.registry.ModItems;
 import cc.cassian.effects.registry.ModPotions;
 import cc.cassian.effects.util.BrewingMix;
 import cc.cassian.effects.util.LootModifications;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 //? if <26.4 {
 import cc.cassian.effects.backport.FrozenCaves;
@@ -25,11 +32,11 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 //?}
 //? if <26.3 {
-import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
-//?}
+/^import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+^///?}
 //? if <26 {
-import net.neoforged.neoforge.event.village.WandererTradesEvent;
-//?}
+/^import net.neoforged.neoforge.event.village.WandererTradesEvent;
+^///?}
 
 @EventBusSubscriber
 public class NeoForgeEntrypoint {
@@ -46,7 +53,7 @@ public class NeoForgeEntrypoint {
 	}
 
 	//? if <26.3 {
-	@SubscribeEvent
+	/^@SubscribeEvent
 	public static void register(RegisterBrewingRecipesEvent event) {
 		for (BrewingMix addMix : BrewingMix.addMixes()) {
 			if (addMix.base().isEmpty()) {
@@ -56,7 +63,7 @@ public class NeoForgeEntrypoint {
 			}
 		}
 	}
-	//?}
+	^///?}
 
 	//? if <26.4 {
 	@SubscribeEvent
@@ -70,12 +77,20 @@ public class NeoForgeEntrypoint {
 				ModEntityTypes::checkColdVariantSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 	}
 
-	//? if <26 {
 	@SubscribeEvent
+	public static void registerSpawnPlacements(ModifyDefaultComponentsEvent event) {
+		if (EmbersAndIcicles.CONFIG.edibleIcicles)
+			event.modify(ModItems.ICICLE, (builder, provider, item) -> {
+				builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.FREEZING, 2400))).build());
+			});
+	}
+
+	//? if <26 {
+	/^@SubscribeEvent
 	public static void addWanderingTrades(WandererTradesEvent event) {
 		event.getGenericTrades().addAll(FrozenCaves.wanderingTraderTrades());
 	}
-	//?}
+	^///?}
 	//?}
 }
 *///?}

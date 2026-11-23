@@ -1,6 +1,7 @@
 ### Added
 - Frosted Glass and Frosted Glass Panes, obtained when glass freezes during a snowy night.
   - Frost can also be applied via Splash Potions of Freezing, or removed via Splash Potions of Burning.
+- Icicles can now be eaten.
 
 ### Changed
 - Adjusted Ice Ball damage to match 26.4-snapshot-8.
