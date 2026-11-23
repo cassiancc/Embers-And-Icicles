@@ -12,7 +12,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 description="${mod_description}"
 authors="cassiancc"
-credits="cassiancc, ProbablyEkho, evanbones"
+credits="cassiancc, ProbablyEkho, evanbones, Ordana, Yawp Baron"
 
 [[dependencies.embers_and_icicles]]
 modId="neoforge"
