@@ -1,8 +1,6 @@
 {
   "values": [
-    "embers_and_icicles:burning",
-    "embers_and_icicles:long_burning",
-    "minecraft:freezing",
-    "minecraft:long_freezing"
+    "#embers_and_icicles:freezes_blocks",
+    "#embers_and_icicles:burns_blocks"
   ]
 }
