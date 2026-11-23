@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
@@ -21,6 +22,10 @@ public class ModTags {
 
 	public static final TagKey<Biome> SPAWNS_COLD_VARIANTS_UNDERGROUND = biome("spawns_cold_variants_underground");
 
+	public static final TagKey<Potion> AFFECTS_BLOCKS = potion("affects_blocks");
+	public static final TagKey<Potion> FREEZES_BLOCKS = potion("freezes_blocks");
+	public static final TagKey<Potion> BURNS_BLOCKS = potion("burns_blocks");
+
 	private static TagKey<Block> block(String name) {
 		return TagKey.create(Registries.BLOCK, EmbersAndIcicles.of(name));
 	}
@@ -36,4 +41,9 @@ public class ModTags {
 	private static TagKey<Biome> biome(String name) {
 		return TagKey.create(Registries.BIOME, EmbersAndIcicles.of(name));
 	}
+
+	private static TagKey<Potion> potion(String name) {
+		return TagKey.create(Registries.POTION, EmbersAndIcicles.of(name));
+	}
+
 }

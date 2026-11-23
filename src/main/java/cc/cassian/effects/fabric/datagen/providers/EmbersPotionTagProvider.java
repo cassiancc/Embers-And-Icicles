@@ -39,7 +39,9 @@ public class EmbersPotionTagProvider extends FabricTagsProvider<Potion> {
 				.add(ModPotionIds.LONG_FREEZING, ModPotionIds.FREEZING)
 		;
 		//?}
-
+		builder(ModTags.FREEZES_BLOCKS).add(ModPotionIds.FREEZING, ModPotionIds.LONG_FREEZING);
+		builder(ModTags.BURNS_BLOCKS).add(ModPotionIds.BURNING, ModPotionIds.LONG_BURNING);
+		builder(ModTags.AFFECTS_BLOCKS).addTag(ModTags.FREEZES_BLOCKS).addTag(ModTags.BURNS_BLOCKS);
 	}
 
 	//? if =1.21.1 {

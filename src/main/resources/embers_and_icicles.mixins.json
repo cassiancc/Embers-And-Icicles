@@ -12,6 +12,8 @@
     "freezing.InsideBlockEffectTypeMixin",
     "freezing.LivingEntityMixin",
     "freezing.MobEffectMixin",
+    "frost.BlockBehaviorMixin",
+    "frost.ThrownSplashPotionMixin",
     "snow_gravity.BlockBehaviourMixin",
     "snow_gravity.BlockMixin",
     "snow_gravity.FallableMixin",

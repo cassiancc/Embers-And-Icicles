@@ -64,5 +64,7 @@
   "block.embers_and_icicles.polished_calcite_wall": "Polished Calcite Wall",
   "item.embers_and_icicles.music_disc_flurry": "Music Disc",
   "item.embers_and_icicles.music_disc_flurry.desc": "Hyper Potions - flurry",
-  "jukebox_song.embers_and_icicles.flurry": "Hyper Potions - flurry"
+  "jukebox_song.embers_and_icicles.flurry": "Hyper Potions - flurry",
+  "block.embers_and_icicles.frosted_glass": "Frosted Glass",
+  "block.embers_and_icicles.frosted_glass_pane": "Frosted Glass Pane"
 }

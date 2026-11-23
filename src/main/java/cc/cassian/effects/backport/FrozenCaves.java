@@ -1,7 +1,6 @@
 //? if <26.4 {
 package cc.cassian.effects.backport;
 
-import cc.cassian.asphodel.Platform;
 import cc.cassian.effects.EmbersAndIcicles;
 import cc.cassian.effects.mixin.backport.BlockBehaviourAccessor;
 import cc.cassian.effects.registry.ModItems;
@@ -9,9 +8,6 @@ import cc.cassian.effects.registry.ModSoundEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -19,7 +15,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.SoundType;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 //? if <26 {
@@ -63,52 +58,6 @@ public final class FrozenCaves {
 		}
 
 		DispenserBlock.registerProjectileBehavior(ModItems.ICE_BALL);
-		EmbersAndIcicles.EVENTS.modifyCreativeTabs(CreativeModeTabs.BUILDING_BLOCKS, event -> {
-			//? if >=26.2 {
-			Item packedIceAnchor = Items.SULFUR_BRICK_WALL;
-			//?} else {
-			/*Item packedIceAnchor = Items.CUT_RED_SANDSTONE_SLAB;
-			 *///?}
-			if (!Platform.INSTANCE.isModLoaded("windswept")) {
-				event.addAfter(packedIceAnchor.getDefaultInstance(), Items.PACKED_ICE);
-			}
-			event.addAfter(Items.PACKED_ICE,
-					ModItems.PACKED_ICE_BRICKS,
-					ModItems.PACKED_ICE_BRICK_STAIRS,
-					ModItems.PACKED_ICE_BRICK_SLAB,
-					ModItems.PACKED_ICE_BRICK_WALL,
-					ModItems.CHISELED_PACKED_ICE,
-					ModItems.SNOW_BRICKS,
-					ModItems.SNOW_BRICK_STAIRS,
-					ModItems.SNOW_BRICK_SLAB,
-					ModItems.SNOW_BRICK_WALL,
-					Items.CALCITE,
-					ModItems.CALCITE_PILLAR,
-					ModItems.CALCITE_STAIRS,
-					ModItems.CALCITE_SLAB,
-					ModItems.CALCITE_WALL,
-					ModItems.POLISHED_CALCITE,
-					ModItems.POLISHED_CALCITE_STAIRS,
-					ModItems.POLISHED_CALCITE_SLAB,
-					ModItems.POLISHED_CALCITE_WALL,
-					ModItems.POLISHED_CALCITE_BRICKS,
-					ModItems.POLISHED_CALCITE_BRICK_STAIRS,
-					ModItems.POLISHED_CALCITE_BRICK_SLAB,
-					ModItems.POLISHED_CALCITE_BRICK_WALL);
-		});
-		EmbersAndIcicles.EVENTS.modifyCreativeTabs(CreativeModeTabs.INGREDIENTS, event -> {
-				event.addAfter(Items.SNOWBALL, ModItems.ICE_BALL);
-		});
-		EmbersAndIcicles.EVENTS.modifyCreativeTabs(CreativeModeTabs.COMBAT, event -> {
-			event.addAfter(Items.SNOWBALL, ModItems.ICE_BALL);
-		});
-		EmbersAndIcicles.EVENTS.modifyCreativeTabs(CreativeModeTabs.NATURAL_BLOCKS, event -> {
-			event.addAfter(Items.BLUE_ICE,
-					ModItems.BRITTLE_ICE, ModItems.ICICLE, ModItems.ICE_CRYSTAL);
-		});
-		EmbersAndIcicles.EVENTS.modifyCreativeTabs(CreativeModeTabs.SPAWN_EGGS, event -> {
-			event.addAfter(Items.DROWNED_SPAWN_EGG, ModItems.FROSTBITE_SPAWN_EGG);
-		});
 	}
 
 	private static void setSound(final Block block, final SoundType soundType) {

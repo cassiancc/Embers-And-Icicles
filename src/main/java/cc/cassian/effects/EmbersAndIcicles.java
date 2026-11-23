@@ -7,6 +7,7 @@ import cc.cassian.asphodel.events.EventDispatcher;
 //? if <26.4
 import cc.cassian.effects.backport.FrozenCaves;
 import cc.cassian.effects.config.ModConfig;
+import cc.cassian.effects.events.CommonEvents;
 import cc.cassian.effects.references.ModBlockItemIds;
 import cc.cassian.effects.references.ModItemIds;
 import cc.cassian.effects.registry.*;
@@ -35,6 +36,7 @@ public class EmbersAndIcicles {
 		ModAttachments.init();
 		//? if <26.4
 		FrozenCaves.setup();
+		CommonEvents.setup();
 	}
 
 	public static Identifier of(String path) {

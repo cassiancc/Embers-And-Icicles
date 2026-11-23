@@ -47,4 +47,8 @@ public class ModUtil {
 		*///?}
 		return new BlockItemId(ResourceKey.create(Registries.BLOCK, EmbersAndIcicles.of(path)), ResourceKey.create(Registries.ITEM, EmbersAndIcicles.of(path)));
 	}
+
+	public static BlockItemId createModded(String path) {
+		return new BlockItemId(ResourceKey.create(Registries.BLOCK, EmbersAndIcicles.of(path)), ResourceKey.create(Registries.ITEM, EmbersAndIcicles.of(path)));
+	}
 }

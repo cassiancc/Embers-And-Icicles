@@ -10,6 +10,8 @@ public class ModConfig extends WrappedConfig {
 	public boolean iceCubes = true;
 	@Comment("Whether Snow should obey gravity.")
 	public boolean snowGravity = true;
+	@Comment("Whether glass blocks should frost during cold snowy nights.")
+	public boolean frostedBlocks = true;
 
 	//? if <26.4 {
 	public Backport backport = new Backport();

@@ -1,20 +1,19 @@
 package cc.cassian.effects.registry;
 
+import cc.cassian.effects.block.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 //~ if >=26.2 'cc.cassian.asphodel'->'net.minecraft'
 import net.minecraft.references.BlockItemId;
 import cc.cassian.effects.EmbersAndIcicles;
 import cc.cassian.effects.references.ModBlockItemIds;
-import net.minecraft.world.level.block.*;
+
 //? if <26.4 {
-import cc.cassian.effects.block.BrittleIceBlock;
-import cc.cassian.effects.block.IceCrystalBlock;
-import cc.cassian.effects.block.IcicleBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 //~ if >=26.2 'EntityType;'->'EntityTypes;'
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -28,6 +27,8 @@ import net.minecraft.world.level.block.Blocks;
 *///?}
 
 public class ModBlocks {
+	public static final Block FROSTED_GLASS = EmbersAndIcicles.REGISTRY.registerBlock("frosted_glass", FrostedGlassBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS));
+	public static final Block FROSTED_GLASS_PANE = EmbersAndIcicles.REGISTRY.registerBlock("frosted_glass_pane", FrostedGlassPaneBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE));
 	//? if <26.4 {
 	public static final Block BRITTLE_ICE = register(ModBlockItemIds.BRITTLE_ICE, BrittleIceBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.ICE)

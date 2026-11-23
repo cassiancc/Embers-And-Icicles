@@ -4,6 +4,7 @@ package cc.cassian.effects.fabric.datagen.providers;
 
 import cc.cassian.effects.EmbersAndIcicles;
 import cc.cassian.effects.references.ModBlockItemIds;
+import cc.cassian.effects.registry.ModBlocks;
 import cc.cassian.effects.registry.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 //? if >26 {
@@ -27,8 +28,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-public class EmbersModelProvider extends FabricModelProvider {
+import java.util.List;
 
+import static cc.cassian.effects.registry.ModBlocks.*;
+
+public class EmbersModelProvider extends FabricModelProvider {
 
 	public EmbersModelProvider(FabricPackOutput output) {
 		super(output);
@@ -36,27 +40,23 @@ public class EmbersModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-		BuiltInRegistries.ITEM.entrySet().forEach(entry -> {
-			var key =  entry.getKey();
-			Identifier id =  key.identifier();
-			Item value = entry.getValue();
-			if (key.asphodel$equals(ModBlockItemIds.ICE_CRYSTAL) || key.asphodel$equals(ModBlockItemIds.ICICLE)) return;
-			if (id.getNamespace().equals(EmbersAndIcicles.MOD_ID)) {
-				if (value instanceof BlockItem blockItem) {
-					id = id.withPrefix("block/");
-					if (id.getPath().contains("wall"))
-						id = id.withSuffix("_inventory");
-					if (id.getPath().contains("brittle"))
-						id = id.withSuffix("_0");
-					//~ if >26 'delegateItemModel'->'registerSimpleItemModel'
-					blockModelGenerators.registerSimpleItemModel(blockItem.getBlock(), id);
-				}
-			}
-		});
+		blockModelGenerators.createGlassBlocks(ModBlocks.FROSTED_GLASS, ModBlocks.FROSTED_GLASS_PANE);
+
+		//? if <26.4 {
+		List.of(PACKED_ICE_BRICKS, PACKED_ICE_BRICK_SLAB, PACKED_ICE_BRICK_STAIRS, SNOW_BRICKS, SNOW_BRICK_SLAB, SNOW_BRICK_STAIRS, CHISELED_PACKED_ICE, CALCITE_STAIRS, CALCITE_PILLAR, CALCITE_SLAB, POLISHED_CALCITE, POLISHED_CALCITE_SLAB, POLISHED_CALCITE_STAIRS, POLISHED_CALCITE_BRICKS, POLISHED_CALCITE_BRICK_SLAB, POLISHED_CALCITE_BRICK_STAIRS).forEach(b->delegateItemModel(blockModelGenerators, b));
+		List.of(PACKED_ICE_BRICK_WALL, SNOW_BRICK_WALL, CALCITE_WALL, POLISHED_CALCITE_WALL, POLISHED_CALCITE_BRICK_WALL).forEach(b->delegateItemModel(blockModelGenerators, b, "_inventory"));
+		List.of(BRITTLE_ICE).forEach(b->delegateItemModel(blockModelGenerators, b, "_0"));
+		//?}
 	}
 
-	private boolean is(Identifier id1, BlockItemId id2) {
-		return id1.equals(id2.item().identifier());
+	private static void delegateItemModel(BlockModelGenerators blockModelGenerators, Block blockItem) {
+		//~ if >26 'delegateItemModel'->'registerSimpleItemModel'
+		blockModelGenerators.registerSimpleItemModel(blockItem, blockItem.asphodel$identifier().withPrefix("block/"));
+	}
+
+	private static void delegateItemModel(BlockModelGenerators blockModelGenerators, Block blockItem, String suffix) {
+		//~ if >26 'delegateItemModel'->'registerSimpleItemModel'
+		blockModelGenerators.registerSimpleItemModel(blockItem, blockItem.asphodel$identifier().withPrefix("block/").withSuffix(suffix));
 	}
 
 	@Override

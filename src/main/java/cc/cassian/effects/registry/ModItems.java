@@ -68,6 +68,8 @@ public class ModItems {
 	public static final Item PACKED_ICE_BRICK_WALL = Items.PACKED_ICE_BRICK_WALL;
 	public static final Item CHISELED_PACKED_ICE = Items.CHISELED_PACKED_ICE;
 	*///?}
+	public static final Item FROSTED_GLASS = registerBlock(ModBlockItemIds.FROSTED_GLASS, ModBlocks.FROSTED_GLASS);
+	public static final Item FROSTED_GLASS_PANE = registerBlock(ModBlockItemIds.FROSTED_GLASS_PANE, ModBlocks.FROSTED_GLASS_PANE);
 
 	private static Item registerItem(final ResourceKey<Item> id, final Function<Item.Properties, Item> itemFactory, final Item.Properties properties) {
 		Item item = itemFactory.apply(properties

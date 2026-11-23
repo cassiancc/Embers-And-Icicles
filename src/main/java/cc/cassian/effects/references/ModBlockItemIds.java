@@ -4,6 +4,7 @@ package cc.cassian.effects.references;
 import net.minecraft.references.BlockItemId;
 
 import static cc.cassian.effects.util.ModUtil.create;
+import static cc.cassian.effects.util.ModUtil.createModded;
 
 public class ModBlockItemIds {
 	public static final BlockItemId BRITTLE_ICE = create("brittle_ice");
@@ -33,6 +34,9 @@ public class ModBlockItemIds {
 	public static final BlockItemId POLISHED_CALCITE_BRICK_SLAB = create("polished_calcite_brick_slab");
 	public static final BlockItemId POLISHED_CALCITE_BRICK_STAIRS = create("polished_calcite_brick_stairs");
 	public static final BlockItemId POLISHED_CALCITE_BRICK_WALL = create("polished_calcite_brick_wall");
+
+	public static final BlockItemId FROSTED_GLASS = createModded("frosted_glass");
+	public static final BlockItemId FROSTED_GLASS_PANE = createModded("frosted_glass_pane");
 
 	public static void init() {
 

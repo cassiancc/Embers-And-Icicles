@@ -200,20 +200,7 @@ dependencies {
 	}
 
 	// Configs
-	if (fabric || !hasProperty("deps.mcqoy")) {
-		implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-	} else {
-		compileOnly("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-	}
-	include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-	// McQoy
-	if (hasProperty("deps.mcqoy")) {
-		modLocalRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-${loader}") {
-			if (!fabric) isTransitive = false
-		}
-		modLocalRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-	}
+	implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 
 	if (hasProperty("deps.modmenu")) {
         modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}") {
@@ -235,7 +222,7 @@ dependencies {
 		modCompileOnly("maven.modrinth:tiny-takeover-backport:${if (fabric) "rFelsdfF" else "5JqJpRdN"}")
 	}
 	val asphodelApiMcVersion = if (mcVersion == "26.4") {
-		"26.4-snapshot-8"
+		"26.4-snapshot-10"
 	} else {
 		property("deps.minecraft")
 	}
