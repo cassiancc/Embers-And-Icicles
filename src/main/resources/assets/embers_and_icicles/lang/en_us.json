@@ -66,5 +66,7 @@
   "item.embers_and_icicles.music_disc_flurry.desc": "Hyper Potions - flurry",
   "jukebox_song.embers_and_icicles.flurry": "Hyper Potions - flurry",
   "block.embers_and_icicles.frosted_glass": "Frosted Glass",
-  "block.embers_and_icicles.frosted_glass_pane": "Frosted Glass Pane"
+  "block.embers_and_icicles.frosted_glass_pane": "Frosted Glass Pane",
+  "lore.embers_and_icicles.frosted_glass": "A decorative block obtained by allowing snowfall to freeze Glass.",
+  "lore.embers_and_icicles.frosted_glass_pane": "A decorative block obtained by allowing snowfall to freeze Glass."
 }

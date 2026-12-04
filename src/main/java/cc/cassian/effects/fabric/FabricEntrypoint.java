@@ -2,21 +2,26 @@
 package cc.cassian.effects.fabric;
 
 import cc.cassian.effects.EmbersAndIcicles;
+import cc.cassian.effects.events.CommonEvents;
 import cc.cassian.effects.registry.ModEffects;
 import cc.cassian.effects.registry.ModItems;
 import cc.cassian.effects.util.BrewingMix;
 import cc.cassian.effects.util.LootModifications;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+//? if >26 {
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.ALWAYS_ENABLED;
+//?} else {
+/*import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import static net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED;
+*///?}
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-//? if =1.21.1 {
-/*import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
-*///?}
 //? if >26.1.2 {
 import net.fabricmc.fabric.api.advancement.v1.AdvancementEvents;
 import net.minecraft.advancements.predicates.MobEffectsPredicate;
@@ -37,8 +42,6 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
 //?}
-//? if <26
-//import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 
 public class FabricEntrypoint implements ModInitializer {
 	@Override
@@ -102,14 +105,17 @@ public class FabricEntrypoint implements ModInitializer {
 		//?}
 		if (EmbersAndIcicles.CONFIG.edibleIcicles) {
 			DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
-				modifyContext.modify(ModItems.ICICLE, (builder) -> {
-					builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.FREEZING, 2400))).build());
-				});
+				modifyContext.modify(ModItems.ICICLE, CommonEvents::modifyIcicle);
 			});
+		}
+		if (EmbersAndIcicles.CONFIG.betterIgloos) {
+			//~ if >26 'ResourceManagerHelper.registerBuiltinResourcePack'-> 'ResourceLoader.registerBuiltinPack'
+			ResourceLoader.registerBuiltinPack(EmbersAndIcicles.of("better_igloos"), FabricLoader.getInstance().getModContainer(EmbersAndIcicles.MOD_ID).orElseThrow(), ALWAYS_ENABLED);
 		}
 	}
 
 	//? if <26.4 {
+	@SuppressWarnings("all")
 	private static void registerFrozenCaves() {
 		FabricDefaultAttributeRegistry.register(ModEntityTypes.FROSTBITE, Frostbite.createAttributes());
 		SpawnPlacementsInvoker.embers$register(ModEntityTypes.FROSTBITE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

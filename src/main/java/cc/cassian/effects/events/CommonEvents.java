@@ -3,10 +3,19 @@ package cc.cassian.effects.events;
 import cc.cassian.asphodel.Platform;
 import cc.cassian.effects.EmbersAndIcicles;
 import cc.cassian.effects.registry.ModBlocks;
+import cc.cassian.effects.registry.ModEffects;
 import cc.cassian.effects.registry.ModItems;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+//? if >26 {
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+//?}
 
 public class CommonEvents {
 	public static void setup() {
@@ -65,5 +74,13 @@ public class CommonEvents {
 			event.add(ModBlocks.FROSTED_GLASS);
 			event.add(ModBlocks.FROSTED_GLASS_PANE);
 		});
+	}
+
+	public static void modifyIcicle(DataComponentMap.Builder builder) {
+		MobEffectInstance effect = new MobEffectInstance(ModEffects.FREEZING, 2400);
+		//? if >26
+		builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(effect)).build());
+		//? if <26
+		//builder.set(DataComponents.FOOD, new FoodProperties.Builder().effect(effect, 1).build());
 	}
 }

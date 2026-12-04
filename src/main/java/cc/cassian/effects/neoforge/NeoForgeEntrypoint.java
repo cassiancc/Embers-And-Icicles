@@ -2,6 +2,7 @@
 /*package cc.cassian.effects.neoforge;
 
 import cc.cassian.effects.EmbersAndIcicles;
+import cc.cassian.effects.events.CommonEvents;
 import cc.cassian.effects.registry.ModEffects;
 import cc.cassian.effects.registry.ModItems;
 import cc.cassian.effects.registry.ModPotions;
@@ -9,14 +10,16 @@ import cc.cassian.effects.util.BrewingMix;
 import cc.cassian.effects.util.LootModifications;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent;
-import net.neoforged.neoforge.event.LootTableLoadEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.*;
 import net.neoforged.neoforge.registries.RegisterEvent;
 //? if <26.4 {
 import cc.cassian.effects.backport.FrozenCaves;
@@ -27,13 +30,12 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 //?}
 //? if <26.3 {
-/^import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
-^///?}
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+//?}
 //? if <26 {
 /^import net.neoforged.neoforge.event.village.WandererTradesEvent;
 ^///?}
@@ -53,7 +55,7 @@ public class NeoForgeEntrypoint {
 	}
 
 	//? if <26.3 {
-	/^@SubscribeEvent
+	@SubscribeEvent
 	public static void register(RegisterBrewingRecipesEvent event) {
 		for (BrewingMix addMix : BrewingMix.addMixes()) {
 			if (addMix.base().isEmpty()) {
@@ -63,7 +65,7 @@ public class NeoForgeEntrypoint {
 			}
 		}
 	}
-	^///?}
+	//?}
 
 	//? if <26.4 {
 	@SubscribeEvent
@@ -80,9 +82,14 @@ public class NeoForgeEntrypoint {
 	@SubscribeEvent
 	public static void registerSpawnPlacements(ModifyDefaultComponentsEvent event) {
 		if (EmbersAndIcicles.CONFIG.edibleIcicles)
-			event.modify(ModItems.ICICLE, (builder, provider, item) -> {
-				builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.FREEZING, 2400))).build());
-			});
+			event.modify(ModItems.ICICLE, (builder, provider, item) -> CommonEvents.modifyIcicle(builder));
+	}
+
+	@SubscribeEvent
+	public static void registerSpawnPlacements(AddPackFindersEvent event) {
+		if (EmbersAndIcicles.CONFIG.betterIgloos) {
+			event.addPackFinders(EmbersAndIcicles.of("resourcepacks/better_igloos"), PackType.SERVER_DATA, Component.literal("Better Igloos"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+		}
 	}
 
 	//? if <26 {

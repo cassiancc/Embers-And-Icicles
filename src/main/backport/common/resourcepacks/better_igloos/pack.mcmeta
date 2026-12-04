@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Igloos, now with Snow Bricks.",
+    "pack_format": 48,
+    "supported_formats": {
+      "min_inclusive": 48,
+      "max_inclusive": 121
+    },
+    "min_format": 48,
+    "max_format": 121
+  }
+}

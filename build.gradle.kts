@@ -199,9 +199,6 @@ dependencies {
 		forgeUserdev("net.neoforged:neoforge:${property("deps.neoforge")}:userdev")
 	}
 
-	// Configs
-	implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
 	if (hasProperty("deps.modmenu")) {
         modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}") {
             exclude("net.fabricmc")
@@ -209,7 +206,7 @@ dependencies {
     }
 
 	if (hasProperty("deps.rrv")) {
-        localRuntime("cc.cassian.rrv:reliable-recipe-viewer-${loader}:${property("deps.rrv")}") {
+		implementation("cc.cassian.rrv:reliable-recipe-viewer-${loader}:${property("deps.rrv")}") {
             isTransitive = false
         }
     }
@@ -222,15 +219,12 @@ dependencies {
 		modCompileOnly("maven.modrinth:tiny-takeover-backport:${if (fabric) "rFelsdfF" else "5JqJpRdN"}")
 	}
 	val asphodelApiMcVersion = if (mcVersion == "26.4") {
-		"26.4-snapshot-10"
+		"26.4-pre-3"
 	} else {
 		property("deps.minecraft")
 	}
 
 	modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
-		exclude("net.fabricmc")
-	}
-	include("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
 		exclude("net.fabricmc")
 	}
 
@@ -326,7 +320,7 @@ publishMods {
 		minecraftVersions.addAll(additionalVersions)
 		if (fabric)
 			requires("fabric-api")
-		optional("mcqoy")
+		requires("asphodel-api")
 		if (hasProperty("deps.rrv")){
 			optional("rrv")
 		}

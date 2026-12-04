@@ -38,6 +38,8 @@ public class EmbersBlockLootProvider extends FabricBlockLootSubProvider {
 		this.dropSelf(ModBlocks.POLISHED_CALCITE_BRICK_STAIRS);
 		this.dropSelf(ModBlocks.POLISHED_CALCITE_BRICK_WALL);
 		//?}
+		this.dropWhenSilkTouch(ModBlocks.FROSTED_GLASS);
+		this.dropWhenSilkTouch(ModBlocks.FROSTED_GLASS_PANE);
 	}
 }
 //~}

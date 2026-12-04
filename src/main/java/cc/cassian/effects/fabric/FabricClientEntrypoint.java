@@ -36,9 +36,8 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 		/*ModModelLayers.createLayerDefinitions().forEach((layer, definition) -> EntityModelLayerRegistry.registerModelLayer(layer, definition::get));
 		EntityRenderers.register(ModEntityTypes.FROSTBITE, FrostbiteRenderer::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticleTypes.FREEZING, FreezingParticle.Provider::new);
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BRITTLE_ICE, RenderType.translucent());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ICE_CRYSTAL, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ICICLE, RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), ModBlocks.BRITTLE_ICE, ModBlocks.FROSTED_GLASS, ModBlocks.FROSTED_GLASS_PANE);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.ICE_CRYSTAL, ModBlocks.ICICLE);
 		LegacySpawnEgg.register();
 		*///?}
 	}

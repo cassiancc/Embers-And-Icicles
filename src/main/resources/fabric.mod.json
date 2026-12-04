@@ -30,6 +30,9 @@
 		],
 		"fabric-datagen": [
 			"cc.cassian.effects.fabric.datagen.EmbersDataGenerator"
+		],
+		"rrv_client": [
+			"cc.cassian.effects.compat.RRVPlugin"
 		]
 	},
 	"mixins": [
@@ -39,6 +42,6 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
-		"asphodel_api": ">=1.3.1"
+		"asphodel_api": ">=1.4.1"
 	}
 }

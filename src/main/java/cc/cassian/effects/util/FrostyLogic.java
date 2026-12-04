@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 
@@ -31,7 +32,7 @@ public class FrostyLogic {
 		if (level.isClientSide()) return;
 
 		if (isFrozenEnvironment(level, pos) && level.getRandom().nextFloat() <= 0.1F) {
-			level.setBlock(pos, FROSTED.get(state.getBlock()).withPropertiesOf(state), Block.UPDATE_ALL);
+			level.setBlock(pos, FROSTED.get(state.getBlock()).withPropertiesOf(state).trySetValue(BlockStateProperties.PERSISTENT, false), Block.UPDATE_ALL);
 		}
 	}
 
@@ -81,10 +82,10 @@ public class FrostyLogic {
 		}
 	}
 
-	private static final BiMap<Block, Block> FROSTED = ImmutableBiMap.<Block, Block>builder()
+	public static final BiMap<Block, Block> FROSTED = ImmutableBiMap.<Block, Block>builder()
 			.put(GLASS, FROSTED_GLASS)
 			.put(GLASS_PANE, FROSTED_GLASS_PANE)
 			.put(WATER, FROSTED_ICE)
 			.build();
-	private static final BiMap<Block, Block> UNFROSTED = FROSTED.inverse();
+	public static final BiMap<Block, Block> UNFROSTED = FROSTED.inverse();
 }

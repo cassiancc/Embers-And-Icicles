@@ -7,13 +7,15 @@ public class ModConfig extends WrappedConfig {
 	@Comment("Whether mining Ice without Silk Touch drops Ice Balls/Cubes")
 	public boolean iceDropsIceBalls = true;
 	@Comment("Whether to rename Ice Balls to Ice Cubes")
-	public boolean iceCubes = true;
+	public boolean iceCubes = false;
 	@Comment("Whether Snow should obey gravity.")
 	public boolean snowGravity = true;
 	@Comment("Whether glass blocks should frost during cold snowy nights.")
 	public boolean frostedBlocks = true;
 	@Comment("Whether to allow eating icicles.")
 	public boolean edibleIcicles = true;
+	@Comment("Igloos now generate with Snow Bricks.")
+	public boolean betterIgloos = true;
 
 	//? if <26.4 {
 	public Backport backport = new Backport();
