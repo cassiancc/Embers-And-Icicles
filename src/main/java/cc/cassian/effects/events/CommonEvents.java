@@ -6,6 +6,7 @@ import cc.cassian.effects.registry.ModBlocks;
 import cc.cassian.effects.registry.ModEffects;
 import cc.cassian.effects.registry.ModItems;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
@@ -77,6 +78,14 @@ public class CommonEvents {
 	}
 
 	public static void modifyIcicle(DataComponentMap.Builder builder) {
+		MobEffectInstance effect = new MobEffectInstance(ModEffects.FREEZING, 2400);
+		//? if >26
+		builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(effect)).build());
+		//? if <26
+		//builder.set(DataComponents.FOOD, new FoodProperties.Builder().effect(effect, 1).build());
+	}
+
+	public static void modifyIcicle(DataComponentPatch.Builder builder) {
 		MobEffectInstance effect = new MobEffectInstance(ModEffects.FREEZING, 2400);
 		//? if >26
 		builder.set(DataComponents.CONSUMABLE, Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(effect)).build());

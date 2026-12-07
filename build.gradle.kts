@@ -197,6 +197,9 @@ dependencies {
 		modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 	} else {
 		forgeUserdev("net.neoforged:neoforge:${property("deps.neoforge")}:userdev")
+		neoForgeInterfaceInjections("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+			exclude("net.fabricmc")
+		}
 	}
 
 	if (hasProperty("deps.modmenu")) {
@@ -218,13 +221,8 @@ dependencies {
 	if (mcVersion == "1.21.1") {
 		modCompileOnly("maven.modrinth:tiny-takeover-backport:${if (fabric) "rFelsdfF" else "5JqJpRdN"}")
 	}
-	val asphodelApiMcVersion = if (mcVersion == "26.4") {
-		"26.4-pre-3"
-	} else {
-		property("deps.minecraft")
-	}
 
-	modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
+	modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
 		exclude("net.fabricmc")
 	}
 

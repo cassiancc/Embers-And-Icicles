@@ -15,8 +15,6 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.*;
@@ -82,7 +80,10 @@ public class NeoForgeEntrypoint {
 	@SubscribeEvent
 	public static void registerSpawnPlacements(ModifyDefaultComponentsEvent event) {
 		if (EmbersAndIcicles.CONFIG.edibleIcicles)
-			event.modify(ModItems.ICICLE, (builder, provider, item) -> CommonEvents.modifyIcicle(builder));
+			event.modify(ModItems.ICICLE, (builder
+			//? if >1.21.2
+			, provider, item
+			) -> CommonEvents.modifyIcicle(builder));
 	}
 
 	@SubscribeEvent
