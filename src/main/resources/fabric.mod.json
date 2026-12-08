@@ -33,6 +33,9 @@
 		],
 		"rrv_client": [
 			"cc.cassian.effects.compat.RRVPlugin"
+		],
+		"emi": [
+			"cc.cassian.effects.compat.EMIPlugin"
 		]
 	},
 	"mixins": [
