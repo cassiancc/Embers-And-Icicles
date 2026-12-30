@@ -38,6 +38,8 @@ import cc.cassian.effects.registry.ModEntityTypes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+//~ if >=26.2 'EntityType;'->'EntityTypes;'
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -122,6 +124,8 @@ public class FabricEntrypoint implements ModInitializer {
 				ModEntityTypes::checkColdVariantSpawnRules);
 		FrozenCaves.FROSTBITE_SPAWNS.forEach((biome, weight) ->
 				BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biome), MobCategory.MONSTER, ModEntityTypes.FROSTBITE, weight, 4, 4));
+		//~ if >=26.2 'EntityType.'->'EntityTypes.'
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(FrozenCaves.STRAY_SPAWNS), MobCategory.MONSTER, EntityTypes.STRAY, FrozenCaves.STRAY_SPAWN_WEIGHT, 4, 4);
 
 		//? if <26
 		//TradeOfferHelper.registerWanderingTraderOffers(1, factories -> factories.addAll(FrozenCaves.wanderingTraderTrades()));

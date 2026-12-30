@@ -9,7 +9,9 @@ import cc.cassian.effects.registry.ModSoundEvents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
@@ -103,7 +105,7 @@ public abstract class ZombieMixin extends Monster implements FreezingConvertible
 			return;
 		}
 
-		if (this.isInPowderSnow) {
+		if (this.isInPowderSnow && !this.embers$isWearingFreezeImmuneWearables()) {
 			if (this.embers$isFreezingConverting()) {
 				this.embers$freezingConversionTime--;
 				if (this.embers$freezingConversionTime < 0) {
@@ -119,6 +121,16 @@ public abstract class ZombieMixin extends Monster implements FreezingConvertible
 			this.embers$freezingTime = -1;
 			this.embers$setFreezingConverting(false);
 		}
+	}
+
+	@Unique
+	private boolean embers$isWearingFreezeImmuneWearables() {
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			if (slot.isArmor() && this.getItemBySlot(slot).is(ItemTags.FREEZE_IMMUNE_WEARABLES)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	@Unique
