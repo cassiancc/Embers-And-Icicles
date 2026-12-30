@@ -1,12 +1,17 @@
 //? if <26.4 {
 package cc.cassian.effects.block;
 
+import cc.cassian.effects.registry.ModSoundEvents;
+import cc.cassian.effects.registry.ModTags;
 //? if <26.3
 //import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +30,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 //? if >=26 {
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 //?} else {
@@ -43,6 +47,7 @@ public class IceCrystalBlock extends Block implements SimpleWaterloggedBlock {
 	/*public static final DirectionProperty FACING = BlockStateProperties.FACING;
 	*///?}
 
+	private static final int IDLE_SOUND_CHANCE = 250;
 	private static final int HEIGHT = 7;
 	private static final int OFFSET = 3;
 	private static final VoxelShape UP = Block.box(OFFSET, 0, OFFSET, 16 - OFFSET, HEIGHT, 16 - OFFSET);
@@ -74,6 +79,13 @@ public class IceCrystalBlock extends Block implements SimpleWaterloggedBlock {
 			case DOWN -> DOWN;
 			case UP -> UP;
 		};
+	}
+
+	@Override
+	public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
+		if (random.nextInt(IDLE_SOUND_CHANCE) == 0 && level.getBlockState(pos.below()).is(ModTags.TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS)) {
+			level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), ModSoundEvents.ICE_CRYSTAL_AMBIENT, SoundSource.AMBIENT, 1.0F, 1.0F, false);
+		}
 	}
 
 	@Override

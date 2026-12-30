@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
@@ -20,8 +21,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
-//? if <26 {
-/*import net.minecraft.core.particles.BlockParticleOption;
+//? if >=26 {
+import net.minecraft.world.level.gamerules.GameRules;
+//?} else {
+/*import net.minecraft.world.level.GameRules;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 *///?}
 
@@ -48,7 +52,7 @@ public class BrittleIceBlock extends HalfTransparentBlock {
 	@Override
 	public void stepOn(final Level level, final BlockPos pos, final BlockState onState, final Entity entity) {
 		if (level instanceof ServerLevel serverLevel
-				&& this.shouldEntityIncreaseCracking(entity)
+				&& this.shouldEntityIncreaseCracking(entity, pos, serverLevel)
 				&& !serverLevel.getBlockTicks().hasScheduledTick(pos, this)) {
 			if (this.slightlyMelt(onState, serverLevel, pos)) {
 				this.propagateMelting(serverLevel, pos);
@@ -58,11 +62,23 @@ public class BrittleIceBlock extends HalfTransparentBlock {
 		}
 	}
 
-	protected boolean shouldEntityIncreaseCracking(final Entity entity) {
-		return entity instanceof LivingEntity && !entity
+	protected boolean shouldEntityIncreaseCracking(final Entity entity, final BlockPos pos, final ServerLevel level) {
+		if (!(entity instanceof LivingEntity) || entity
 				//? if <1.21.2
 				//.getType()
-				.is(ModTags.DOES_NOT_BREAK_BRITTLE_ICE);
+				.is(ModTags.DOES_NOT_BREAK_BRITTLE_ICE)) {
+			return false;
+		}
+
+		if (entity instanceof Player player) {
+			return !level.getServer().isUnderSpawnProtection(level, pos, player);
+		}
+
+		//? if >=26 {
+		return level.getGameRules().get(GameRules.MOB_GRIEFING);
+		//?} else {
+		/*return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+		*///?}
 	}
 
 	protected void propagateMelting(final ServerLevel level, final BlockPos pos) {

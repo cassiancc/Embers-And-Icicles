@@ -55,6 +55,7 @@ public class Frostbite extends Zombie implements RangedAttackMob {
 	private static final int FREEZING_TICKS_ON_MELEE = 60;
 	private static final float MELEE_MODE_DISTANCE_SQR = 9.0F;
 	private static final float RANGED_MODE_DISTANCE_SQR = 25.0F;
+	private static final float MAX_RANGED_ATTACK_DISTANCE = 16.0F;
 	private static final float ICE_BALL_CHANCE = 0.25F;
 	private boolean isRanged;
 
@@ -71,7 +72,7 @@ public class Frostbite extends Zombie implements RangedAttackMob {
 
 	@Override
 	protected void addBehaviourGoals() {
-		this.goalSelector.addGoal(1, new FrostbiteRangedAttackGoal(this, 1.0, this::getRangedAttackIntervalMin, this::getRangedAttackIntervalMax, 16.0F));
+		this.goalSelector.addGoal(1, new FrostbiteRangedAttackGoal(this, 1.0, this::getRangedAttackIntervalMin, this::getRangedAttackIntervalMax, MAX_RANGED_ATTACK_DISTANCE));
 		this.goalSelector.addGoal(2, new FrostbiteMeleeAttackGoal(this, 1.0, false));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1.0));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers(ZombifiedPiglin.class));
@@ -164,7 +165,7 @@ public class Frostbite extends Zombie implements RangedAttackMob {
 		this.level().addFreshEntity(iceBall);
 		*///?}
 
-		this.playSound(ModSoundEvents.ICE_BALL_THROW, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+		this.playSound(ModSoundEvents.FROSTBITE_THROW, 1.0F, 0.4F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
 		//~ if >=26.3 'swing('->'swingForAttack('
 		this.swingForAttack(InteractionHand.MAIN_HAND);
 	}
@@ -176,6 +177,10 @@ public class Frostbite extends Zombie implements RangedAttackMob {
 
 		LivingEntity target = this.getTarget();
 		if (target == null || !target.isAlive()) {
+			return false;
+		}
+
+		if (this.distanceToSqr(target) > MAX_RANGED_ATTACK_DISTANCE * MAX_RANGED_ATTACK_DISTANCE) {
 			return false;
 		}
 

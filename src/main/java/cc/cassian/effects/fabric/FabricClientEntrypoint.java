@@ -35,6 +35,7 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 		//?} else if <26 {
 		/*ModModelLayers.createLayerDefinitions().forEach((layer, definition) -> EntityModelLayerRegistry.registerModelLayer(layer, definition::get));
 		EntityRenderers.register(ModEntityTypes.FROSTBITE, FrostbiteRenderer::new);
+		EntityRenderers.register(ModEntityTypes.ICE_BALL, ThrownItemRenderer::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticleTypes.FREEZING, FreezingParticle.Provider::new);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), ModBlocks.BRITTLE_ICE, ModBlocks.FROSTED_GLASS, ModBlocks.FROSTED_GLASS_PANE);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.ICE_CRYSTAL, ModBlocks.ICICLE);

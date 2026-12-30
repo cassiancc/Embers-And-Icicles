@@ -3,6 +3,8 @@ package cc.cassian.effects.backport;
 
 import cc.cassian.effects.EmbersAndIcicles;
 import cc.cassian.effects.mixin.backport.BlockBehaviourAccessor;
+import cc.cassian.effects.mixin.backport.ParrotAccessor;
+import cc.cassian.effects.registry.ModEntityTypes;
 import cc.cassian.effects.registry.ModItems;
 import cc.cassian.effects.registry.ModSoundEvents;
 import net.minecraft.core.registries.Registries;
@@ -36,6 +38,16 @@ public final class FrozenCaves {
 			biome("snowy_slopes"), 10
 	);
 
+	public static final int STRAY_SPAWN_WEIGHT = 95;
+	public static final List<ResourceKey<Biome>> STRAY_SPAWNS = List.of(
+			biome("frozen_ocean"),
+			biome("deep_frozen_ocean"),
+			biome("frozen_peaks"),
+			biome("frozen_river"),
+			biome("jagged_peaks"),
+			biome("snowy_slopes")
+	);
+
 	//? if <26 {
 	/*public static List<VillagerTrades.ItemListing> wanderingTraderTrades() {
 		return List.of(
@@ -57,6 +69,7 @@ public final class FrozenCaves {
 			setSound(Blocks.FROSTED_ICE, ModSoundEvents.FROSTED_ICE);
 		}
 
+		ParrotAccessor.embers$getMobSoundMap().put(ModEntityTypes.FROSTBITE, ModSoundEvents.PARROT_IMITATE_FROSTBITE);
 		DispenserBlock.registerProjectileBehavior(ModItems.ICE_BALL);
 	}
 

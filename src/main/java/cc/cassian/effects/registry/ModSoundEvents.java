@@ -40,6 +40,7 @@ public class ModSoundEvents {
 	public static final SoundEvent ICE_PLACE = register("block.ice.place");
 	public static final SoundEvent ICE_STEP = register("block.ice.step");
 
+	public static final SoundEvent ICE_CRYSTAL_AMBIENT = register("block.ice_crystal.ambient");
 	public static final SoundEvent ICE_CRYSTAL_BREAK = register("block.ice_crystal.break");
 	public static final SoundEvent ICE_CRYSTAL_FALL = register("block.ice_crystal.fall");
 	public static final SoundEvent ICE_CRYSTAL_HIT = register("block.ice_crystal.hit");
@@ -66,6 +67,8 @@ public class ModSoundEvents {
 	public static final SoundEvent FROSTBITE_DEATH = register("entity.frostbite.death");
 	public static final SoundEvent FROSTBITE_HURT = register("entity.frostbite.hurt");
 	public static final SoundEvent FROSTBITE_STEP = register("entity.frostbite.step");
+	public static final SoundEvent FROSTBITE_THROW = register("entity.frostbite.throw");
+	public static final SoundEvent PARROT_IMITATE_FROSTBITE = register("entity.parrot.imitate.frostbite");
 
 	public static final SoundType ICE = new SoundType(1.0F, 1.0F, ICE_BREAK, ICE_STEP, ICE_PLACE, ICE_HIT, ICE_FALL);
 	public static final SoundType PACKED_ICE = new SoundType(1.0F, 1.0F, PACKED_ICE_BREAK, PACKED_ICE_STEP, PACKED_ICE_PLACE, PACKED_ICE_HIT, PACKED_ICE_FALL);

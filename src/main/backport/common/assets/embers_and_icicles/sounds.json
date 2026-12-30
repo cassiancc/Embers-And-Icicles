@@ -331,6 +331,145 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
+  "block.ice_crystal.ambient": {
+    "sounds": [
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient1",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient2",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient3",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient4",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient5",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient6",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient7",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient8",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient9",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient10",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient11",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient12",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient13",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient14",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient15",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient16",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient17",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient18",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient19",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient20",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient21",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient22",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient23",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient24",
+        "volume": 4.0
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient25",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient26",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient27",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "embers_and_icicles:block/ice_crystal/ambient28",
+        "volume": 4.0,
+        "weight": 2
+      }
+    ],
+    "subtitle": "subtitles.block.ice_crystal.ambient"
+  },
   "block.ice_crystal.break": {
     "sounds": [
       "embers_and_icicles:block/ice_crystal/break1",
@@ -547,6 +686,37 @@
       "embers_and_icicles:mob/frostbite/step5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.frostbite.throw": {
+    "sounds": [
+      "minecraft:random/bow"
+    ],
+    "subtitle": "subtitles.entity.frostbite.throw"
+  },
+  "entity.parrot.imitate.frostbite": {
+    "sounds": [
+      {
+        "name": "embers_and_icicles:mob/frostbite/ambient1",
+        "pitch": 1.8,
+        "volume": 0.7
+      },
+      {
+        "name": "embers_and_icicles:mob/frostbite/ambient2",
+        "pitch": 1.8,
+        "volume": 0.7
+      },
+      {
+        "name": "embers_and_icicles:mob/frostbite/ambient3",
+        "pitch": 1.8,
+        "volume": 0.7
+      },
+      {
+        "name": "embers_and_icicles:mob/frostbite/ambient4",
+        "pitch": 1.8,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.parrot.imitate.frostbite"
   },
   "entity.ice_ball.break": {
     "sounds": [

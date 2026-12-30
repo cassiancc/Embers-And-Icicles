@@ -55,7 +55,7 @@ public class ModBlocks {
 			.noOcclusion()
 	);
 	public static final Block ICICLE = register(ModBlockItemIds.ICICLE, IcicleBlock::new, BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_LIGHT_BLUE)
+			.mapColor(MapColor.ICE)
 			.forceSolidOn()
 			.instrument(NoteBlockInstrument.CHIME)
 			.noOcclusion()
