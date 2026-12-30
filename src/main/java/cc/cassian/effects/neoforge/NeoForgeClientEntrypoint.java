@@ -1,8 +1,10 @@
 //? neoforge {
 /*package cc.cassian.effects.neoforge;
 
+import cc.cassian.effects.registry.ModBlocks;
 import cc.cassian.effects.registry.ModEntityTypes;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,9 +17,10 @@ import cc.cassian.effects.registry.ModParticleTypes;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 //?}
 //? if <26 {
-/^import cc.cassian.effects.client.LegacySpawnEgg;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import cc.cassian.effects.client.LegacySpawnEgg;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-^///?}
+//?}
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class NeoForgeClientEntrypoint {
@@ -36,11 +39,13 @@ public class NeoForgeClientEntrypoint {
 	}
 
 	//? if <26 {
-	/^@SubscribeEvent
+	@SubscribeEvent
 	public static void clientSetup(FMLClientSetupEvent event) {
 		event.enqueueWork(LegacySpawnEgg::register);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FROSTED_GLASS, RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FROSTED_GLASS_PANE, RenderType.translucent());
 	}
-	^///?}
+	//?}
 
 	@SubscribeEvent
 	public static void registerParticleProviders(RegisterParticleProvidersEvent event) {

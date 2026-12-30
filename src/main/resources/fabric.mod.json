@@ -45,6 +45,6 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
-		"asphodel_api": ">=1.4.1"
+		"asphodel_api": ">=1.5.1"
 	}
 }

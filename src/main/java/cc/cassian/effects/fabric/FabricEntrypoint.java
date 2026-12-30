@@ -15,8 +15,6 @@ import static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.ALWAYS
 //?} else {
 /*import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import static net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED;
 *///?}
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.component.DataComponents;
@@ -105,15 +103,6 @@ public class FabricEntrypoint implements ModInitializer {
 		//? if <26.4 {
 		registerFrozenCaves();
 		//?}
-		if (EmbersAndIcicles.CONFIG.edibleIcicles) {
-			DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
-				modifyContext.modify(ModItems.ICICLE, CommonEvents::modifyIcicle);
-			});
-		}
-		if (EmbersAndIcicles.CONFIG.betterIgloos) {
-			//~ if >26 'ResourceManagerHelper.registerBuiltinResourcePack'-> 'ResourceLoader.registerBuiltinPack'
-			ResourceLoader.registerBuiltinPack(EmbersAndIcicles.of("better_igloos"), FabricLoader.getInstance().getModContainer(EmbersAndIcicles.MOD_ID).orElseThrow(), ALWAYS_ENABLED);
-		}
 	}
 
 	//? if <26.4 {

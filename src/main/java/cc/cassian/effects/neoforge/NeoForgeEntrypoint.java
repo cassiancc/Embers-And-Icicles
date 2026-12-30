@@ -35,8 +35,8 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 //?}
 //? if <26 {
-/^import net.neoforged.neoforge.event.village.WandererTradesEvent;
-^///?}
+import net.neoforged.neoforge.event.village.WandererTradesEvent;
+//?}
 
 @EventBusSubscriber
 public class NeoForgeEntrypoint {
@@ -67,38 +67,17 @@ public class NeoForgeEntrypoint {
 
 	//? if <26.4 {
 	@SubscribeEvent
-	public static void createAttributes(EntityAttributeCreationEvent event) {
-		event.put(ModEntityTypes.FROSTBITE, Frostbite.createAttributes().build());
-	}
-
-	@SubscribeEvent
 	public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
 		event.register(ModEntityTypes.FROSTBITE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				ModEntityTypes::checkColdVariantSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 	}
 
-	@SubscribeEvent
-	public static void registerSpawnPlacements(ModifyDefaultComponentsEvent event) {
-		if (EmbersAndIcicles.CONFIG.edibleIcicles)
-			event.modify(ModItems.ICICLE, (builder
-			//? if >1.21.2
-			, provider, item
-			) -> CommonEvents.modifyIcicle(builder));
-	}
-
-	@SubscribeEvent
-	public static void registerSpawnPlacements(AddPackFindersEvent event) {
-		if (EmbersAndIcicles.CONFIG.betterIgloos) {
-			event.addPackFinders(EmbersAndIcicles.of("resourcepacks/better_igloos"), PackType.SERVER_DATA, Component.literal("Better Igloos"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-		}
-	}
-
 	//? if <26 {
-	/^@SubscribeEvent
+	@SubscribeEvent
 	public static void addWanderingTrades(WandererTradesEvent event) {
 		event.getGenericTrades().addAll(FrozenCaves.wanderingTraderTrades());
 	}
-	^///?}
+	//?}
 	//?}
 }
 *///?}
