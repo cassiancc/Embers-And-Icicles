@@ -224,6 +224,10 @@ dependencies {
 
 	modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
 		exclude("net.fabricmc")
+		if (!fabric && !unobfuscated) exclude("folk.sisby", "kaleido-config")
+	}
+	if (!fabric && !unobfuscated) {
+		compileOnly("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 	}
 
 	// Mixin Constraints - embedded
