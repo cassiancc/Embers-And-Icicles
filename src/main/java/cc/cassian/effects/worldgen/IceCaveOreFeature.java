@@ -28,7 +28,7 @@ public class IceCaveOreFeature extends Feature<IceCaveOreFeature.Configuration> 
 	public boolean place(final FeaturePlaceContext<Configuration> context) {
 		Configuration config = context.config();
 		BlockPos origin = context.origin();
-		Block patchBlock = origin.getY() < 0 ? Blocks.DEEPSLATE : Blocks.STONE;
+		Block patchBlock = origin.getY() < 4 ? Blocks.DEEPSLATE : Blocks.STONE;
 		OreConfiguration patch = new OreConfiguration(List.of(
 				OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), Blocks.STONE.defaultBlockState()),
 				OreConfiguration.target(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), Blocks.DEEPSLATE.defaultBlockState()),
