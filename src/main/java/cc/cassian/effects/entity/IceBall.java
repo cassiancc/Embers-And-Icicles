@@ -77,7 +77,7 @@ public class IceBall extends ThrowableItemProjectile {
 		super.onHitEntity(hitResult);
 		Entity entity = hitResult.getEntity();
 		int damage = getDamage(hitResult);
-		if (entity instanceof LivingEntity livingEntity && livingEntity.isAffectedByPotions() && !this
+		if (!this.level().isClientSide() && entity instanceof LivingEntity livingEntity && livingEntity.isAffectedByPotions() && !this
 				//? if <26
 				//.getType()
 				.is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
